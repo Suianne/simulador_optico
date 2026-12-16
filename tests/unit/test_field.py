@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 
+from simulador_optico.domain.coordinates import CartesianGrid
 from simulador_optico.domain.field import OpticalField
 
 
@@ -157,3 +158,30 @@ def test_coordinates_are_read_only(valid_field):
 
     with pytest.raises(ValueError):
         valid_field.x[0] = 10
+
+
+def test_field_uses_cartesian_grid(valid_field):
+    """Verifica a integração entre OpticalField e CartesianGrid."""
+
+    assert isinstance(valid_field.grid, CartesianGrid)
+    assert valid_field.grid.shape == valid_field.shape
+
+
+def test_field_coordinates_match_grid(valid_field):
+    """Verifica se as coordenadas do campo pertencem à sua malha."""
+
+    np.testing.assert_array_equal(valid_field.x, valid_field.grid.x)
+    np.testing.assert_array_equal(valid_field.y, valid_field.grid.y)
+
+
+def test_field_spacing_matches_grid(valid_field):
+    """Verifica se os espaçamentos são delegados à malha."""
+
+    assert valid_field.dx == valid_field.grid.dx
+    assert valid_field.dy == valid_field.grid.dy
+
+
+def test_field_extent_matches_grid(valid_field):
+    """Verifica se os limites físicos correspondem à malha."""
+
+    assert valid_field.extent == valid_field.grid.extent

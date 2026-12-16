@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from numpy.typing import NDArray
 
+from simulador_optico.domain.coordinates import CartesianGrid
+
 
 def _validate_scalar(
     value: float,
@@ -129,6 +131,8 @@ class OpticalField:
     wavelength: float
     z: float = 0.0
 
+    grid: CartesianGrid = field(init=False, repr=False, compare=False)
+
     intensity: NDArray[np.float64] = field(init=False)
     phase: NDArray[np.float64] = field(init=False)
 
@@ -148,8 +152,10 @@ class OpticalField:
         if not np.all(np.isfinite(data)):
             raise ValueError("O campo óptico contém valores não finitos.")
 
-        x = _validate_axis(self.x, "x")
-        y = _validate_axis(self.y, "y")
+        grid = CartesianGrid(x=self.x, y=self.y)
+
+        x = grid.x
+        y = grid.y
 
         expected_shape = (y.size, x.size)
 
@@ -175,6 +181,8 @@ class OpticalField:
         object.__setattr__(self, "wavelength", wavelength)
         object.__setattr__(self, "z", z)
 
+        object.__setattr__(self, "grid", grid)
+
         intensity = np.abs(data) ** 2
         phase = np.angle(data)
 
@@ -187,31 +195,19 @@ class OpticalField:
     @property
     def shape(self) -> tuple[int, int]:
         """Retorna as dimensões do campo (ny, nx)."""
-        return self.data.shape
+        return self.grid.shape
 
     @property
     def dx(self) -> float:
         """Retorna o espaçamento horizontal em metros."""
-        return float(self.x[1] - self.x[0])
+        return self.grid.dx
 
     @property
     def dy(self) -> float:
         """Retorna o espaçamento vertical em metros."""
-        return float(self.y[1] - self.y[0])
+        return self.grid.dy
 
     @property
     def extent(self) -> tuple[float, float, float, float]:
-        """
-        Retorna os limites físicos da malha para visualização.
-
-        Returns:
-            (x_min, x_max, y_min, y_max), incluindo meia célula
-            além dos centros dos pixels extremos.
-        """
-
-        return (
-            float(self.x[0] - self.dx / 2),
-            float(self.x[-1] + self.dx / 2),
-            float(self.y[0] - self.dy / 2),
-            float(self.y[-1] + self.dy / 2),
-        )
+        """Retorna os limites físicos externos da malha."""
+        return self.grid.extent
