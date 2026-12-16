@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 
 from simulador_optico.physics.models.abcd import ABCDMatrix
