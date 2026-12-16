@@ -7,7 +7,6 @@ from simulador_optico.physics.propagation.angular_spectrum import (
     propagate_angular_spectrum,
 )
 
-
 WAVELENGTH = 633e-9
 WAIST_RADIUS = 0.5e-3
 GRID_SIZE = 513

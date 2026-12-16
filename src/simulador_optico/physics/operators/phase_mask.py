@@ -1,7 +1,5 @@
 """Operadores físicos para aplicação de máscaras de fase."""
 
-from numbers import Real
-
 import numpy as np
 from numpy.typing import NDArray
 

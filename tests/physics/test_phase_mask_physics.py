@@ -7,7 +7,6 @@ from simulador_optico.physics.propagation.angular_spectrum import (
     propagate_angular_spectrum,
 )
 
-
 WAVELENGTH = 633e-9
 GRID_SIZE = 256
 SPACING = 10e-6

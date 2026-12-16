@@ -11,7 +11,6 @@ Convenções:
 from dataclasses import dataclass
 
 import numpy as np
-from numpy.typing import NDArray
 
 from simulador_optico.domain.coordinates import CartesianGrid
 from simulador_optico.domain.field import OpticalField
