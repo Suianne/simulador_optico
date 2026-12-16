@@ -15,7 +15,7 @@ from numpy.typing import NDArray
 
 
 def _validate_axis(
-    values: NDArray,
+    values: NDArray[np.float64],
     name: str,
 ) -> NDArray[np.float64]:
     """Valida um eixo real, finito, crescente e uniformemente espaçado."""

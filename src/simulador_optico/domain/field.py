@@ -48,7 +48,7 @@ def _validate_scalar(
 
 
 def _validate_axis(
-    values: NDArray,
+    values: NDArray[np.float64],
     name: str,
 ) -> NDArray[np.float64]:
     """
