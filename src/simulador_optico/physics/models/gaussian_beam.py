@@ -83,9 +83,7 @@ class GaussianBeam:
         distance = z - self.z0
         normalized_distance = distance / self.rayleigh_range
 
-        return float(
-             self.w0 * np.sqrt(1.0 + normalized_distance**2)
-        )
+        return float(self.w0 * np.sqrt(1.0 + normalized_distance**2))
 
     def radius_of_curvature(self, z: float) -> float:
         """Calcula o raio de curvatura da frente de onda [m]."""
